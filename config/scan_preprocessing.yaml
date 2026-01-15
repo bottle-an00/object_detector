@@ -1,0 +1,47 @@
+scan_preprocessing:
+  ros__parameters:
+    input_scan_topic: "/scan"
+    input_odom_topic: "/odom"
+    output_scan_topic: "/scan/filtered"
+
+    min_range: 0.05
+    max_range: 30.0
+
+    enable_angle_crop: false
+    crop_angle_min: -3.1415926535
+    crop_angle_max:  3.1415926535
+
+    downsample_step: 1
+
+    replace_invalid_with_max: true
+    require_odom: false
+  
+
+path_storage:
+  ros__parameters:
+    # Path file location (absolute or relative to package)
+    path_file: "install/object_detector/share/object_detector/path/1201_track.csv"
+    
+    # Buffer size limit
+    max_points: 4096
+    
+    # Downsampling mode: "step" | "distance"
+    downsample_mode: "distance"
+    
+    # Step mode: keep every K-th row
+    sampling_step: 5
+    
+    # Distance mode: keep point when arc length >= this distance [m]
+    sampling_distance_m: 0.20
+    
+    # Validation constraints
+    validate_enable: true
+    min_track_width_m: 0.30
+    max_width_m: 5.0
+    max_abs_xy_m: 10000.0
+    
+    # Boundary computation
+    store_boundaries_enable: true
+    compute_yaw_enable: true
+    yaw_method: "central_diff"              # "central_diff" | "forward"
+    min_segment_length_m: 0.01

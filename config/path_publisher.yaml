@@ -1,0 +1,40 @@
+path_publisher:
+  ros__parameters:
+    # Frame and topic configuration
+    frame_id: "map"
+    marker_topic: "/path_markers"
+    publish_rate_hz: 1.0
+    
+    # Visual properties
+    line_width: 0.08  # 8 cm
+    z_offset: 0.0
+    
+    # Enable/disable markers
+    enable_center: true
+    enable_left: true
+    enable_right: true
+    enable_points_debug: false
+    
+    # Use pre-computed boundary coordinates (true recommended)
+    use_boundary_points: true
+    
+    # Marker namespaces
+    ns_center: "center"
+    ns_left: "left"
+    ns_right: "right"
+    ns_points: "debug_points"
+    
+    # Colors (RGBA: R, G, B, A)
+    # Green for center
+    center_rgba: [0.0, 1.0, 0.0, 1.0]
+    # Blue for left boundary
+    left_rgba: [0.0, 0.0, 1.0, 1.0]
+    # Red for right boundary
+    right_rgba: [1.0, 0.0, 0.0, 1.0]
+    # Yellow for debug points
+    points_rgba: [1.0, 1.0, 0.0, 1.0]
+    
+    # Path loading configuration
+    csv_file_path: "path/1201_track.csv"
+    downsample_distance_m: 0.5
+    downsample_step_points: -1  # -1 means only distance downsampling
